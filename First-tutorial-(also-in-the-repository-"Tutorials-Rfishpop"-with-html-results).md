@@ -1,13 +1,4 @@
----
-title: "Rfishpop (First tutorial)"
-author: "Marta Cousido Rocha"
-date: "21/2/2020"
-output: html_document
----
 
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
-```
 
 ## Population dynamic tools in support of fisheries managment
 
