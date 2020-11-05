@@ -19,7 +19,7 @@ Use the operating model implemented in Rfishpop to simulate a population with th
 - Parameters of the logistic function used to generate the maturity matrix: $a50_{Mat}=3, ad_{Mat}=-0.5$.
 - Logistic selectivity function with parameters: $a50_{Sel}=3, ad_{Sel}=-1$.
 - Argument $f$ annual component of fishing mortality $F = f \times SEL$ constant equal to 0.5, for all years.
-- Stock recruitment model: Beverton-Holt Recruitment Model with $a_{BH}=100000; b_{BH}=10000$.
+- Stock recruitment model: Beverton-Holt Recruitment Model with _a_{BH}_=100000; b_{BH}=10000$.
 
 
 # Exercise 2
