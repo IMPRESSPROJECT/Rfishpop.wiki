@@ -15,7 +15,7 @@ Use the operating model implemented in Rfishpop to simulate a population with th
 - Time of the year at which the catches are simulated: midyear.
 - Number corresponding to the population size at first age and year: 100.000.
 - Rates of instantaneous natural mortality for each year and age: constant 0.2.
-- Parameters of ``Von Bertalanffy Growth Model'': <img src="https://render.githubusercontent.com/render/math?math=L_\infty=100, t_0=0, k=0.15>.
+- Parameters of ``Von Bertalanffy Growth Model'': L_\infty=100, t_0=0, k=0.15.
 - Parameters of the Length-Weight relationship: a=10^{-5}, b=3.
 - Parameters of the logistic function used to generate the maturity matrix: a50_{Mat}=3, ad_{Mat}=-0.5.
 - Logistic selectivity function with parameters: a50_{Sel}=3, ad_{Sel}=-1.
