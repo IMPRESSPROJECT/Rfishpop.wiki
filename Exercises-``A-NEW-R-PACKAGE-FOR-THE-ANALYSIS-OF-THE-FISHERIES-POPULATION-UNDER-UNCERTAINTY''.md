@@ -1,3 +1,4 @@
+<img src="https://render.githubusercontent.com/render/math?math=e^{i \pi} = -1">
 Note that:
 - Exercises 1-3 can be solved using tutorial 1.
 - Exercises 4-8 can be solved using tutorial 2.
