@@ -14,12 +14,12 @@ Use the operating model implemented in Rfishpop to simulate a population with th
 - Time of the year at which the catches are simulated: midyear.
 - Number corresponding to the population size at first age and year: 100.000.
 - Rates of instantaneous natural mortality for each year and age: constant 0.2.
-- Parameters of ``Von Bertalanffy Growth Model'': $L_\infty=100, t_0=0, k=0.15$.
-- Parameters of the Length-Weight relationship: $a=10^{(-5)}, b=3$.
-- Parameters of the logistic function used to generate the maturity matrix: $a50_{Mat}=3, ad_{Mat}=-0.5$.
-- Logistic selectivity function with parameters: $a50_{Sel}=3, ad_{Sel}=-1$.
-- Argument $f$ annual component of fishing mortality $F = f \times SEL$ constant equal to 0.5, for all years.
-- Stock recruitment model: Beverton-Holt Recruitment Model with _a_{BH}_=100000; b_{BH}=10000$.
+- Parameters of ``Von Bertalanffy Growth Model'': L_\infty=100, t_0=0, k=0.15.
+- Parameters of the Length-Weight relationship: a=10^{-5}, b=3.
+- Parameters of the logistic function used to generate the maturity matrix: a50_{Mat}=3, ad_{Mat}=-0.5.
+- Logistic selectivity function with parameters: a50_{Sel}=3, ad_{Sel}=-1.
+- Argument f annual component of fishing mortality F = f x SEL constant equal to 0.5, for all years.
+- Stock recruitment model: Beverton-Holt Recruitment Model with a_{BH}=100000; b_{BH}=10000.
 
 
 # Exercise 2
@@ -39,13 +39,13 @@ Access to the following information of the population created above and provide 
 
 # Exercise 3
 
-Compute and interpret the ``Steepness'' of the stock recruitment model considered in Exercise 1.
+Compute and interpret the "Steepness" of the stock recruitment model considered in Exercise 1.
 Assuming: Fish.years=3, Bio.years=3, Method="mean". Which is the meaning of such parameters?
 
 
 # Exercise 4
 
-Review the concepts ``Biomass-per-Recruit'' (BPR) and ``Yield-per-Recruit'' (YPR) (tutorial 2). Plot each curve using Bio.years=3, Fish.years=3, Method="mean". Choose f.grid such that you can see in the plot that for certain values of the fishing mortality the corresponding BPR is almost zero.
+Review the concepts "Biomass-per-Recruit" (BPR) and "Yield-per-Recruit" (YPR) (tutorial 2). Plot each curve using Bio.years=3, Fish.years=3, Method="mean". Choose f.grid such that you can see in the plot that for certain values of the fishing mortality the corresponding BPR is almost zero.
 
 
 # Exercise 5
@@ -58,7 +58,7 @@ Carry out the same exercise but instead of a virgin population considering a pop
 
 
 # Exercise 6
-Check that the population size in equilibrium for each age derived from Exercise 5 {\bf{\color{red}second part} which consider the same fishing effort as your population} can be also obtained letting your population obtain equilibrium by itself, to wit, as the years go by, your population reaches equilibrium, perhaps in 2020 it has already reached that equilibrium.
+Check that the population size in equilibrium for each age derived from Exercise 5 (second part which consider the same fishing effort as your population) can be also obtained letting your population obtain equilibrium by itself, to wit, as the years go by, your population reaches equilibrium, perhaps in 2020 it has already reached that equilibrium.
 
 
 
@@ -71,14 +71,14 @@ Use  Bio.years=3,Fish.years=3,Method="mean".
 # Exercise 8
 Simulate again the population of Exercise 1, but introduce the following changes:
 
-- Use the population size in equilibrium for each age derived from Exercise 5, instead of the $N_0$ established before, to start the population at its virgin state.
-- Define argument $f$ in such a way that in the first 25 years the population is exploited at 2 times the $f_{msy}$ level and the remaining ones at the $f_{msy}$ level.
+- Use the population size in equilibrium for each age derived from Exercise 5, instead of the N_0 established before, to start the population at its virgin state.
+- Define argument f in such a way that in the first 25 years the population is exploited at 2 times the f_{msy} level and the remaining ones at the f_{msy} level.
 
 
 # Exercise 9
-Compute several  indices of biomass using $CV= 0.10, 0.20$. Plot the real biomass and the indices in the same graph.
+Compute several  indices of biomass using CV= 0.10, 0.20. Plot the real biomass and the indices in the same graph.
 Do the same exercise but now for obtaining a catch sample.
-NOTE: Use $q_A<-SEL;gamma<-1$ for the biomass indices (furthermore the indices must correspond to January, that is, 
+NOTE: Use q_A<-SEL;gamma<-1 for the biomass indices (furthermore the indices must correspond to January, that is, 
 beginning of the year; tsampling=0).
 
 
@@ -107,28 +107,28 @@ Pop.Mod<-Population.Modeling(ctrPop=ctrPop,ctrBio=ctrBio,ctrFish=ctrFish,SR=SR)
 
 ############################## EX 2 ##################################
 
-# population size for each age and year
+population size for each age and year
 N<-Pop.Mod$Matrices$N; round(N[,seq(1,41,by=10),1],2)
 
-# instantaneous fishing mortality for each age and year
+instantaneous fishing mortality for each age and year
 F<-Pop.Mod$Matrices$F; F[,seq(1,41,by=10),1]
 
-# proportion of mature at each age and year
+proportion of mature at each age and year
 Mat<-Pop.Mod$Matrices$Mat; Mat[,seq(1,41,by=10),1]
 
-# number of catches for each age and year
+number of catches for each age and year
 C_N<-Pop.Mod$Matrices$C_N; C_N[,seq(1,41,by=10),1]
 
-# weight of catches for each age and year
+weight of catches for each age and year
 C_W<-Pop.Mod$Matrices$C_W; C_W[,seq(1,41,by=10),1]
 
-# weight of the catches for each year 
+weight of the catches for each year 
 C<-Sum.Pop.Mod(Pop.Mod,c("C")); C$C[,,1]
 
-# total biomass for each year
+total biomass for each year
 BIO<-Sum.Pop.Mod(Pop.Mod,c("BIO")); BIO$BIO[,,1]
 
-# maturity biomass for each year (spawning stock biomass)
+maturity biomass for each year (spawning stock biomass)
 SSB<-Sum.Pop.Mod(Pop.Mod,c("SSB")); SSB$SSB[,,1]
 
 
