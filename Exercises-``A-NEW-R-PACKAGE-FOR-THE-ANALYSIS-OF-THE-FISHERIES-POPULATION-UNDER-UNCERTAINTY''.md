@@ -84,6 +84,7 @@ beginning of the year; tsampling=0).
 
 # R CODE FOR SOLVING EXERCISES
 
+```{r}
 library(Rfishpop)
 
 ############################## EX 1 ##################################
@@ -107,28 +108,28 @@ Pop.Mod<-Population.Modeling(ctrPop=ctrPop,ctrBio=ctrBio,ctrFish=ctrFish,SR=SR)
 
 ############################## EX 2 ##################################
 
-population size for each age and year
+#population size for each age and year
 N<-Pop.Mod$Matrices$N; round(N[,seq(1,41,by=10),1],2)
 
-instantaneous fishing mortality for each age and year
+#instantaneous fishing mortality for each age and year
 F<-Pop.Mod$Matrices$F; F[,seq(1,41,by=10),1]
 
-proportion of mature at each age and year
+#proportion of mature at each age and year
 Mat<-Pop.Mod$Matrices$Mat; Mat[,seq(1,41,by=10),1]
 
-number of catches for each age and year
+#number of catches for each age and year
 C_N<-Pop.Mod$Matrices$C_N; C_N[,seq(1,41,by=10),1]
 
-weight of catches for each age and year
+#weight of catches for each age and year
 C_W<-Pop.Mod$Matrices$C_W; C_W[,seq(1,41,by=10),1]
 
-weight of the catches for each year 
+#weight of the catches for each year 
 C<-Sum.Pop.Mod(Pop.Mod,c("C")); C$C[,,1]
 
-total biomass for each year
+#total biomass for each year
 BIO<-Sum.Pop.Mod(Pop.Mod,c("BIO")); BIO$BIO[,,1]
 
-maturity biomass for each year (spawning stock biomass)
+#maturity biomass for each year (spawning stock biomass)
 SSB<-Sum.Pop.Mod(Pop.Mod,c("SSB")); SSB$SSB[,,1]
 
 
@@ -256,3 +257,4 @@ plot(years,IC0.2,type="b",pch=19,col="red",ylim=c(min(mat),max(mat)),
 lines(years,C2,pch=19,col="blue",type="b")
 legend(1998, max(mat), legend=c("sample (CV = 0.1)", "population"),
        col=c("red", "blue"), lty=1, cex=0.8)
+```
